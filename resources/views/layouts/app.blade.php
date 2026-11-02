@@ -53,7 +53,7 @@
 
                 <a
                     class="wishflix-shell__link"
-                    href="#"
+                    href="{{ route('wishlist') }}"
                 >
                     Wishlist
 
@@ -71,7 +71,7 @@
 
                 <a
                     class="btn btn-primary btn-sm"
-                    href="#"
+                    href="{{ route('login') }}"
                 >
                     Se connecter
                 </a>

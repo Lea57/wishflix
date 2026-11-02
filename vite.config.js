@@ -12,6 +12,7 @@ export default defineConfig({
                     'resources/css/wishlist.css',
                     'resources/css/login.css',
                     'resources/css/404.css',
+                    'resources/css/wishlist.css',
                     'resources/js/app.js',],
             refresh: true,
             fonts: [

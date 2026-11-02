@@ -41,6 +41,47 @@ Le .env.example ne contient aucune donnée sensible ; il sert juste d'un exemple
 Le dossier vendor/ figure car il contient toutes les dépendances Composer. 
 Pour que mon collègue clone mon dépôt il doit utiliser composer install pour reconstituer le dossier 
 
-12- Cela évite la fuite d'informations confidentielles et réduit les risques d'attaque.
+12- Cela évite la fuite d'informations confidentielles et réduit les risques d'attaque
+
+## Séance 2 — Sous le capot
+
+1. La ligne `{{ $game['title'] }}` est devenu <?php echo e($game['title']); ?> dans le fichier complié
+
+2. Quand on recherche @forelse on trouve pas car le fichier compilé est devenue du PHP.  @forelse a été transformée en foreach : <?php $__empty_1 = true; $__currentLoopData = $games; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $id => $game): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+
+3. La fonction `e()` de Laravel revoie `htmlspecialchars()`.
+
+4. Avec {{ $game['title'] }}, le code JavaScript s'affiche comme du texte et ne s'exécute pas. Avec {!! $game['title'] !!}, le script s'exécute et affiche une fenêtre d'alerte « XSS »
+
+5. Après avoir exécuté php artisan view:clear, le dossier storage/framework/views/ devient vide. Lorsque je recharge la page d'accueil, Laravel recrée automatiquement les fichiers PHP compilés. aravel compile les vues Blade à la demande, lorsqu'une page est consultée
+
+6. Le mot-clé utilisé à la place de class est trait. La méthode whereNumber() utilise l'expression régulière [0-9]+, qui signifie qu'il faut au moins un chiffre
+
+7. La méthode assignExpressionToParameters() appelle finalement where() et associe le paramètre id [0-9]+ afin d'autoriser uniquement les chiffres
+
+8. Le mot-clé `use` apparaît dans la classe `Route`. Il permet d'intégrer le trait `CreatesRegularExpressionRouteConstraints` dans cette classe.
+
+9. La méthode `where()` range la contrainte dans la propriété `$this->wheres`.
+
+10. 
+
+11. whereNumber permet déjà de vérifier qui contient uniquement des chiffre
+
+12. abort() délègue le traitement de l'erreur à la méthode abort() de l'application Laravel (app()).
+
+13. Si le code vaut 404 la méthode lance une expception NotFoundHttpException, sinon il lance une expcetion HttpException
+
+14. Il enregistre les chemins des veu d'erreur, puis cherche une vue qui correspond au code d'erreur. Pour l'erreur 404, le nom de vue reposondoà erros::404
+
+15. Si errors::404 n’existe pas, Laravel essaie la vue errors::4xx. Si elle n’existe pas non plus, il n’utilise aucune vue personnalisée
+
+16. Les dossiers sotn cherchés dans cet ordre : resources/views/errors.
+Notre resources/views/errors/404.blade.php est le premier à être trouve donc prioritaire
+
+17. Trouve avec grep -rn "The route %s could not be found" vendor/laravel/framework/src/Illuminate/Routing/
+La méthode handleMatchedRoute() du fichier AbstractRouteCollection.php lance une NotFoundHttpException.
+
+19. Quand on appelle abort(404), Laravel utilise la méthode abort() dans helpers.php, puis celle de l'application. Elle déclenche une exception NotFoundHttpException. Laravel cherche ensuite la vue errors::404 dans RegisterErrorViewPaths.php. Il trouve notre fichier resources/views/errors/404.blade.php et affiche notre page 404 WishFlix.
+
 
 
