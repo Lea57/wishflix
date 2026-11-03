@@ -44,8 +44,8 @@
             <p class="wishflix-hero__details">2015 | 4.8/5 | 100h de jeu</p>
 
             <div class="wishflix-hero__actions">
-                <a class="btn btn-primary btn-lg" href="game-detail.html">
-                    Voir la fiche
+                <a class="btn btn-primary btn-lg" href="{{ route('games.show', $id = 1) }}">
+                    Voir la fiche du jeu
                 </a>
 
                 <button class="btn btn-outline btn-lg">
@@ -169,7 +169,7 @@
                                 {{ $game['rating'] }}
                             </span>
 
-                            <span class="game-card__rating-max">/10</span>
+                            <span class="game-card__rating-max">/5</span>
                         </div>
 
                         <p class="game-card__synopsis">
@@ -179,9 +179,10 @@
                         <div class="card-actions game-card__actions">
                             <a
                                 class="btn btn-sm btn-ghost"
-                                href="game-detail.html"
+                                href="{{ route('games.show', $id) }}"
                             >
                                 Details
+                            
                             </a>
 
                             <button class="btn btn-sm btn-outline">
