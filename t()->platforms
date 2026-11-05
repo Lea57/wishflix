@@ -1,0 +1,34 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8598
+    [34mall[39m: [
+      [34;4mApp\Models\Platform[39;24m {#8142
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: [32m"[39m[32mPC[39m[32m"[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#7440
+          [34mgame_id[39m: [35m1[39m,
+          [34mplatform_id[39m: [35m1[39m,
+        },
+      },
+      [34;4mApp\Models\Platform[39;24m {#7430
+        [34mid[39m: [35m2[39m,
+        [34mname[39m: [32m"[39m[32mPS5[39m[32m"[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8600
+          [34mgame_id[39m: [35m1[39m,
+          [34mplatform_id[39m: [35m2[39m,
+        },
+      },
+      [34;4mApp\Models\Platform[39;24m {#8157
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mXbox[39m[32m"[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-11-05 08:30:32[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8596
+          [34mgame_id[39m: [35m1[39m,
+          [34mplatform_id[39m: [35m3[39m,
+        },
+      },
+    ],
+  }

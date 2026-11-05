@@ -132,13 +132,13 @@
 
                 <article
                     class="card movie-card game-card"
-                    aria-label="Jeu {{ $game['title'] }}"
+                    aria-label="Jeu {{ $game->title }}"
                 >
 
                     <figure class="game-card__cover">
                         <img
-                            src="{{ $game['cover_url'] }}"
-                            alt="Affiche de {{ $game['title'] }}"
+                            src="{{ $game->cover_url }}"
+                            alt="Affiche de {{ $game->title }}"
                             width="300"
                             height="450"
                         />
@@ -148,38 +148,41 @@
 
                         <div class="game-card__badges">
                             <span class="badge badge-secondary">
-                                {{ $game['category'] }}
+                                {{ $game->category->name }}
                             </span>
 
                             <span class="badge badge-success">
-                                Disponible
+                                {{ $game->status}}
                             </span>
                         </div>
 
                         <h3 class="card-title game-card__title">
-                            {{ $game['title'] }}
+                            {{ $game->title }}
                         </h3>
 
                         <p class="game-card__meta">
-                            {{ $game['release_year'] }} - {{ $game['platforms'] }}
+                            {{ $game->release_year }} - 
+                            @foreach ($game->platforms as $platform)
+                                {{ $platform->name }}@if (!$loop->last), @endif
+                            @endforeach
                         </p>
 
                         <div class="game-card__rating" aria-label="Note moyenne">
                             <span class="game-card__rating-value">
-                                {{ $game['rating'] }}
+                                {{ $game->rating }}
                             </span>
 
                             <span class="game-card__rating-max">/5</span>
                         </div>
 
                         <p class="game-card__synopsis">
-                            {{ $game['synopsis'] }}
+                            {{ $game->synopsis }}
                         </p>
 
                         <div class="card-actions game-card__actions">
                             <a
                                 class="btn btn-sm btn-ghost"
-                                href="{{ route('games.show', $id) }}"
+                                href="{{ route('games.show', $game->id) }}"
                             >
                                 Details
                             
