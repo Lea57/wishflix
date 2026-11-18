@@ -47,7 +47,7 @@
               </li>
               <li>
                 <strong>Duree:</strong>
-                100h de jeu
+                {{ $game->playtime_hours }}h de jeu
               </li>
               <li>
                 <strong>Etat:</strong>
@@ -58,8 +58,7 @@
             <div class="wish-detail__actions">
               <button class="btn btn-secondary">Ajouter a la wishlist</button>
               <a class="btn btn-outline" href="{{ route('wishlist') }}"
-                >Voir ma wishlist</a
-              >
+                >Voir ma wishlist</a>
             </div>
           </div>
         </section>

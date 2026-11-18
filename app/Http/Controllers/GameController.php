@@ -2,13 +2,27 @@
 
 namespace App\Http\Controllers;
 use App\Models\Game;
+use Illuminate\Http\Request;
 
 class GameController extends Controller
 {
-   public function index()
+   public function index(Request $request)
     {
         $games = Game::all();
-        return view('home', compact('games'));
+        $featured = Game::where('featured', true)->first();
+        $topRated=Game::orderByDesc('rating')->limit(6)->get();
+
+        $games = Game::query()
+            ->when($request->query('category'), fn ($query, $id) =>
+            $query->where('category_id', $id))
+        ->get();
+
+        return view('home', [
+            'games' => $games,
+            'featured' => $featured,
+            'topRated' => $topRated,
+            'categories' => \App\Models\Category::all(),
+        ]);
     }
 
     public function show($id)

@@ -1,4 +1,4 @@
-```blade
+
 @extends('layouts.app')
 
 @section('title', 'Accueil')
@@ -9,52 +9,138 @@
 
 @section('content')
 
-<section class="hero wishflix-hero" aria-labelledby="hero-title">
-    <figure class="wishflix-hero__backdrop">
-        <img
-            src="https://via.assets.so/game.png?id=1&q=95&w=1600&h=900&fit=cover"
-            alt="Image de couverture de The Witcher 3"
-            width="1600"
-            height="900"
-        />
-    </figure>
+@if ($featured)
+    <section class="hero wishflix-hero" aria-labelledby="hero-title">
+        <figure class="wishflix-hero__backdrop">
+            <img
+                src="{{ $featured->cover_url }}"
+                alt="Image de couverture de {{ $featured->title }}"
+                width="1600"
+                height="900"
+            />
+        </figure>
 
-    <div class="wishflix-hero__veil" aria-hidden="true"></div>
+        <div class="wishflix-hero__veil" aria-hidden="true"></div>
 
-    <div class="hero-content wishflix-hero__content">
-        <div class="wishflix-hero__text">
-            <p class="wishflix-hero__kicker">Nouveaute WishFlix</p>
+        <div class="hero-content wishflix-hero__content">
+            <div class="wishflix-hero__text">
+                <p class="wishflix-hero__kicker">Nouveaute WishFlix</p>
 
-            <div class="wishflix-hero__meta">
-                <span class="badge badge-primary">A la une</span>
-                <span class="badge badge-ghost">RPG</span>
-                <span class="badge badge-outline">PC, PS5, Xbox</span>
-            </div>
+                <div class="wishflix-hero__meta">
+                    <span class="badge badge-primary">A la une</span>
 
-            <h1 id="hero-title" class="wishflix-hero__title">
-                The Witcher 3
-            </h1>
+                    <span class="badge badge-ghost">
+                        {{ $featured->category->name }}
+                    </span>
 
-            <p class="wishflix-hero__description">
-                Incarnez Geralt de Riv, un chasseur de monstres professionnel,
-                dans un monde ouvert fantastique rempli de quêtes épiques et de
-                choix moraux difficiles.
-            </p>
+                    <span class="badge badge-outline">
+                        @foreach ($featured->platforms as $platform)
+                            {{ $platform->name }}@if (!$loop->last), @endif
+                        @endforeach
+                    </span>
+                </div>
 
-            <p class="wishflix-hero__details">2015 | 4.8/5 | 100h de jeu</p>
+                <h1 id="hero-title" class="wishflix-hero__title">
+                    {{ $featured->title }}
+                </h1>
 
-            <div class="wishflix-hero__actions">
-                <a class="btn btn-primary btn-lg" href="{{ route('games.show', $id = 1) }}">
-                    Voir la fiche du jeu
-                </a>
+                <p class="wishflix-hero__description">
+                    {{ $featured->synopsis }}
+                </p>
 
-                <button class="btn btn-outline btn-lg">
-                    Ajouter a la wishlist
-                </button>
+                <p class="wishflix-hero__details">
+                    {{ $featured->release_year }} |
+                    {{ $featured->rating }}/5 |
+                    {{ $featured->playtime_hours }}h de jeu
+                </p>
+
+                <div class="wishflix-hero__actions">
+                    <a
+                        class="btn btn-primary btn-lg"
+                        href="{{ route('games.show', $featured->id) }}"
+                    >
+                        Voir la fiche du jeu
+                    </a>
+
+                    <button class="btn btn-outline btn-lg">
+                        Ajouter a la wishlist
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+@endif
+
+@if ($topRated->isNotEmpty())
+    <section class="wish-section" aria-labelledby="top-rated-title">
+
+        <header class="wish-section__header">
+            <div>
+                <h2 class="wish-section__title" id="top-rated-title">
+                    Mieux notes
+                </h2>
+
+                <p class="wish-section__subtitle">
+                    Les 6 jeux les mieux notes par la communaute
+                </p>
+            </div>
+        </header>
+
+        <div class="wish-section__content">
+            <div class="wish-home__grid">
+
+                @foreach ($topRated as $game)
+                    <article
+                        class="card movie-card game-card"
+                        aria-label="Jeu {{ $game->title }}"
+                    >
+
+                        <figure class="game-card__cover">
+                            <img
+                                src="{{ $game->cover_url }}"
+                                alt="Affiche de {{ $game->title }}"
+                                 width="300"
+                                height="450"
+                            />
+                        </figure>
+
+                        <div class="card-body game-card__body">
+
+                            <div class="game-card__badges">
+                                <span class="badge badge-secondary">
+                                    {{ $game->category->name }}
+                                </span>
+                            </div>
+
+                            <h3 class="card-title game-card__title">
+                                {{ $game->title }}
+                            </h3>
+
+                            <div class="game-card__rating" aria-label="Note moyenne">
+                                <span class="game-card__rating-value">
+                                    {{ $game->rating }}
+                                </span>
+
+                                <span class="game-card__rating-max">/5</span>
+                            </div>
+
+                            <div class="card-actions game-card__actions">
+                                <a
+                                    class="btn btn-sm btn-ghost"
+                                    href="{{ route('games.show', $game->id) }}"
+                                >
+                                    Détails
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+                @endforeach
+
+            </div>
+        </div>
+    </section>
+@endif
 
 <section class="wish-section" aria-labelledby="catalogue-title">
 
@@ -110,25 +196,45 @@
         >
             <div class="stat">
                 <div class="stat-title">Jeux disponibles</div>
-                <div class="stat-value text-primary">{{ count($games) }}</div>
+                <div class="stat-value text-primary">
+                    {{ count($games) }}
+                </div>
             </div>
 
             <div class="stat">
                 <div class="stat-title">Resultats filtres</div>
-                <div class="stat-value text-secondary">{{ count($games) }}</div>
+                <div class="stat-value text-secondary">
+                    {{ count($games) }}
+                </div>
             </div>
 
             <div class="stat">
                 <div class="stat-title">Ma wishlist</div>
                 <div class="stat-value text-accent">3</div>
             </div>
+
+        
         </div>
     </div>
+
+    <form method="GET" action="{{ url('/') }}">
+            <input type="search" name="search" value="{{ request('search') }}" placeholder="Rechercher…">
+            <select name="category">
+            <option value="">Toutes les catégories</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>
+                        {{ $category->name }} ({{ $category->games_count }})
+                    </option>
+                @endforeach
+            </select>
+                <button type="submit">Filtrer</button>
+    </form>
 
     <div class="wish-section__content">
         <div class="wish-home__grid">
 
-            @forelse ($games as $id => $game)
+
+            @forelse ($games as $game)
 
                 <article
                     class="card movie-card game-card"
@@ -152,7 +258,7 @@
                             </span>
 
                             <span class="badge badge-success">
-                                {{ $game->status}}
+                                {{ $game->status }}
                             </span>
                         </div>
 
@@ -161,7 +267,7 @@
                         </h3>
 
                         <p class="game-card__meta">
-                            {{ $game->release_year }} - 
+                            {{ $game->release_year }} -
                             @foreach ($game->platforms as $platform)
                                 {{ $platform->name }}@if (!$loop->last), @endif
                             @endforeach
@@ -184,8 +290,7 @@
                                 class="btn btn-sm btn-ghost"
                                 href="{{ route('games.show', $game->id) }}"
                             >
-                                Details
-                            
+                                Détails
                             </a>
 
                             <button class="btn btn-sm btn-outline">

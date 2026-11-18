@@ -83,5 +83,5 @@ La méthode handleMatchedRoute() du fichier AbstractRouteCollection.php lance un
 
 19. Quand on appelle abort(404), Laravel utilise la méthode abort() dans helpers.php, puis celle de l'application. Elle déclenche une exception NotFoundHttpException. Laravel cherche ensuite la vue errors::404 dans RegisterErrorViewPaths.php. Il trouve notre fichier resources/views/errors/404.blade.php et affiche notre page 404 WishFlix.
 
-
+## Séance 3 - Sous le capot
 
