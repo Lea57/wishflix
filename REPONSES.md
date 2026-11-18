@@ -85,3 +85,11 @@ La méthode handleMatchedRoute() du fichier AbstractRouteCollection.php lance un
 
 ## Séance 3 - Sous le capot
 
+## Séance 4 - N+1 
+
+Étape A3.3 - Le nombre de requêtes de la page d’accueil est de 27 requêtes avec 17 doublons et 10 unique
+Le SQL qui se reperte est : 
+select * from `categories` where `categories`.`id` = ? limit 1
+
+Étape A4.3 - Le nombre de requêtes après rechargement est de 17 requêtes avec 6 doublons et 10 unique
+L'ajout de with('category') a remplacé les multiples requêtes par une seule requête SQL globale
