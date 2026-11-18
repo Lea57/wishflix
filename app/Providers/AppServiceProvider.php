@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\Eloquent\Model;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -14,11 +15,10 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+    // app/Providers/AppServiceProvider.php
     public function boot(): void
     {
-        //
-    }
+        Model::preventLazyLoading( ! app()->isProduction()
+    );
+}
 }
