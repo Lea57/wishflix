@@ -61,6 +61,12 @@
                         3
                     </span>
                 </a>
+                <a
+                    class="wishflix-shell__link"
+                    href="{{ route('games.create') }}"
+                >
+                    Ajouter un jeu
+                </a>    
             </nav>
 
             <div class="navbar-end wishflix-shell__user">
@@ -80,6 +86,8 @@
         </header>
 
         <main class="wishflix-main" id="contenu-principal">
+            {{session('success')}}
+            {{session('error')}}
             @yield('content')
         </main>
 

@@ -59,6 +59,20 @@
               <button class="btn btn-secondary">Ajouter a la wishlist</button>
               <a class="btn btn-outline" href="{{ route('wishlist') }}"
                 >Voir ma wishlist</a>
+
+              <a class ="btn btn-sm" href="{{ route('games.edit', $game->id) }}">Modifier</a>
+
+               <form
+                action="{{ route('games.destroy', $game->id) }}"
+                method="POST"
+            >
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="btn btn-sm btn-error">
+                    Supprimer
+                </button>
+            </form>
             </div>
           </div>
         </section>

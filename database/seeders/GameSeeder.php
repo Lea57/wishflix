@@ -84,6 +84,8 @@ class GameSeeder extends Seeder
                 'category_id' => 2,
                 'platforms' => [1, 2], // PC, PS5
             ],
+            
+            
         ];
 
         foreach ($games as $data) {

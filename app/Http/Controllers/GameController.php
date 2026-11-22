@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 use App\Models\Game;
 use Illuminate\Http\Request;
+use \App\Models\Category;
+use \App\Models\Platform;
+use Illuminate\Support\Arr;
+use App\Http\Requests\StoreGameRequest;
+use App\Http\Requests\UpdateGameRequest;
 
 class GameController extends Controller
 {
@@ -28,7 +33,7 @@ class GameController extends Controller
             'games' => $games,
             'featured' => $featured,
             'topRated' => $topRated,
-            'categories' => \App\Models\Category::all()
+            'categories' => Category::withCount('games')->get()
         ]);
     }
 
@@ -37,4 +42,72 @@ class GameController extends Controller
         $game = Game::findOrFail($id);
         return view('game-detail', compact('game'));
     }   
+
+    public function create()
+    {
+        $categories = Category::all();
+        $platforms = Platform::all();
+
+        return view('games.create', compact('categories', 'platforms'));
+        
+    }
+
+    
+public function store(StoreGameRequest $request)
+{
+    $validatedData = $request->validated();
+
+    $platformIds = $validatedData['platform_ids'] ?? [];
+
+
+    unset($validatedData['platform_ids']);
+
+    $game = Game::create($validatedData);
+
+    $game->platforms()->sync($platformIds);
+
+    return redirect()
+        ->route('games.show', $game->id)
+        ->with('success', 'Jeu créé avec succès.');
+}
+
+
+
+
+  public function edit(Game $game)
+{
+    return view('games.edit', [
+        'game' => $game,
+        'categories' => Category::all(),
+        'platforms' => Platform::all(),
+    ]);
+}
+
+public function update(UpdateGameRequest $request, Game $game)
+{
+
+    $validatedData = $request->validated();
+
+    $platformIds = $validatedData['platform_ids'] ?? [];
+    unset($validatedData['platform_ids']);
+
+    $game->update($validatedData);
+
+    $game->platforms()->sync($platformIds);
+
+    return redirect()
+        ->route('games.show', $game->id)
+        ->with('success', 'Jeu modifié avec succès.');
+}
+
+public function destroy(Game $game)
+{
+
+    $game->platforms()->detach();
+
+    $game->delete();
+
+    return redirect('/')
+        ->with('success', 'Jeu supprimé avec succès !');
+}
 }

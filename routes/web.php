@@ -17,3 +17,10 @@ Route::view('/wishlist', 'wishlist')
 Route::view('/login', 'login')
     ->name('login');
 
+Route::resource('games', GameController::class)
+    ->except(['index', 'show']);
+
+
+
+
+
