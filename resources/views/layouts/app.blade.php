@@ -21,7 +21,7 @@
 
 <body>
 
-    <div class="wishflix-shell">
+    <div class="wishflix-shell" data-theme="dark">
 
         <header
             class="navbar wishflix-shell__navbar"
@@ -67,6 +67,21 @@
                 >
                     Ajouter un jeu
                 </a>    
+
+                <a 
+                    class="wishflix-shell__link"
+                    href ="{{ route('categories.index') }}"
+                > 
+                    Categorie
+                </a>
+
+                <a 
+                    class="wishflix-shell__link"
+                    href ="{{ route('platforms.index') }}"
+                > 
+                    Platforms
+                </a>
+                    
             </nav>
 
             <div class="navbar-end wishflix-shell__user">
