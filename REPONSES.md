@@ -93,3 +93,13 @@ select * from `categories` where `categories`.`id` = ? limit 1
 
 Étape A4.3 - Le nombre de requêtes après rechargement est de 17 requêtes avec 6 doublons et 10 unique
 L'ajout de with('category') a remplacé les multiples requêtes par une seule requête SQL globale
+
+
+## Séance 5 - Sous le capot 
+
+C1. GET passe sans vrification car il ne modifie pas les données. Les autres requêtes doivent avoir un jeton valide. Le jeton est récupéré dans la session
+
+C2. _method fonctionne avec POST si le remplacement est activé. Avec GET, _method=DELETE ne fonctionne pas
+
+C3. Laravel reconnaît Game $game grâce au type du paramètre.resolveRouteBinding() recherche le jeu.
+Si le jeu n'existe pas, Laravel renvoie une erreur 404.

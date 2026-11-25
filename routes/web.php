@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\GameController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PlatformController;
 
 Route::get('/', [GameController::class, 'index'])
     ->name('home');
@@ -20,6 +22,11 @@ Route::view('/login', 'login')
 Route::resource('games', GameController::class)
     ->except(['index', 'show']);
 
+Route::resource('categories', CategoryController::class)
+    ->except(['show']);
+
+Route::resource('platforms', PlatformController::class)
+    ->except(['show']);
 
 
 
