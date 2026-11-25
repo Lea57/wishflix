@@ -85,6 +85,105 @@ La méthode handleMatchedRoute() du fichier AbstractRouteCollection.php lance un
 
 ## Séance 3 - Sous le capot
 
+# C1 — Comment Game devine sa table (Observer, ~10 min)
+
+1. \vendor\laravel\framework\src\Illuminate\Database\Eloquent -> methode getTable
+Le return de la méthode getTable est  return $this->table ?? Str::snake(Str::pluralStudly(class_basename($this)));
+L'expression $this->table ?? ... signifie que si je définis un nom de table personnalisé ($table) dans mon modèle, Laravel l'utilise ; sinon, il génère automatiquement le nom de la table à partir du nom de ma classe.
+
+2. > class_basename(App\Models\Game::class)
+= "Game"
+
+> \Illuminate\Support\Str::pluralStudly('Game')
+= "Games"
+
+> \Illuminate\Support\Str::snake('Games')
+= "games"
+
+> (new App\Models\Game)->getTable()
+= "games"
+
+3. Prédiction 
+class_basename(App\Models\GameReview::class)
+= "GameReview"
+\Illuminate\Support\Str::pluralStudly('GameReview')
+="GameReviews"
+\Illuminate\Support\Str::snake('GameReviews')
+= "gamesreviews"
+(new App\Models\GameReview)->getTable()
+= "gamesreviews"
+
+Résultat vérifié
+> class_basename(App\Models\GameReview::class)
+= "GameReview"
+
+> \Illuminate\Support\Str::pluralStudly('GameReview')
+= "GameReviews"
+
+> \Illuminate\Support\Str::snake('GameReviews')
+= "game_reviews"
+
+> (new App\Models\GameReview)->getTable()
+Error  Class "App\Models\GameReview" not found.
+
+Mes péridiction est le résultat ne sont pas exactement le même 
+
+4. 
+
+# Comment belongsToMany devine la table pivot
+
+5. \vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns -> methode balongsToMany 
+Quand on arrive à is_null($table) la fonction revoir $table = $this->joiningTable($related, $instance);donc la méthode joiningTable est appelle quand Laraval quand on ne donne pas le nom de la table
+
+6. \vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns -> methode joiningTable
+Les deux morceaux empilés sont sont 'platform' et 'game'.
+
+7. \vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns -> methode joiningTable
+sort($segments) permet de trie dans l'odre croissant ce qui à dans le $segements
+strtolower(implode('_',$segments)) permet d'assemble les éléments du table $segments avec des tirets du bas (_) puis convertit le réslutat en minuscule
+
+8. Avant le sort : ['game', 'platform']
+Après le sort : ['game', 'platform'] (trié par ordre alphabétique).
+Le tri garantit que peu importe le modèle de départ, Laravel obtiendra toujours le même nom de table (game_platform) au lieu d'en chercher deux différentes
+
+9. > (new App\Models\Game)->joiningTable(App\Models\Platform::class)
+= "game_platform"
+
+10. La convention attendra le nom de table pivot "game_user"
+
+# C3 $game->title et $game->category : deux lectures, deux chemins
+
+11. \vendor\laravel\framework\src\Illuminate\Database\Eloquent -> methode _get
+Game n'a pas besoin de public $title car PHP appelle automatiquement la méthode __get() lorsqu'on tente de lire une propriété qui n'existe pas
+La méthode _get redirige la lecture sur $this->getAttribute($key)
+
+12. \vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php -> methode getAtttibute
+C'est le if ($this->hasAttribute($key)) {
+return $this->getAttributeValue($key);} qui triue le cas "colonne" du cas "ralation". La méthodes appelées dans chachun des deux cas est getAttributeValue
+
+13. 
+
+14. \vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php -> methode getRelationshipFromMethod
+Quand la vue lit $game->category, la ligne $relation = $this->$method(); appelle directement la méthode category() de mon modèle Game.
+
+15. 
+\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php -> methode getRelationshipFromMethod
+L'execption est LogicException
+Le message d'erreur est '%s::%s must return a relationship instance, but "null" was returned. Was the "return" keyword used?'
+
+16. Avant la lecture de category relationLoaded revoir false
+Après la lecture de category relationLoaded revoir true
+En lisant $g->category, on la mis en mémoire grâce à la ligne $this->setRelation($method, $results);
+
+17. Nombre de requêtes : 2 
+Lors de la première lecture, on a mis la catégorie en mémoire dans l'objet. Lors de la deuxième lecture, il lit directement le résultat déjà en cache sans interroger la base de données.
+
+18. 1 requête pour récupérer tous les jeux (Game::all()) et puis 20 requêtes (1 par jeu dans la boucle) pour récupérer la catégorie de chaque jeu ($game->category). Ce qui fait un total de 21 requêtes en SQL
+
+19. Quand la vue lit $game->category, PHP appelle la méthode magique __get('category') qui redirige vers getAttribute('category'). Comme ce n'est pas une colonne mais une méthode du modèle, Laravel passe par getRelationValue() puis getRelationshipFromMethod() pour exécuter votre méthode category(). Une requête SQL (SELECT * FROM categories...) est alors lancée pour récupérer la catégorie correspondante. Enfin, Laravel garde cette catégorie en mémoire grâce à setRelation() pour ne pas refaire la requête si on la relit plus tard, et la vue affiche son nom.
+
+
+
 ## Séance 4 - N+1 
 
 Étape A3.3 - Le nombre de requêtes de la page d’accueil est de 27 requêtes avec 17 doublons et 10 unique
