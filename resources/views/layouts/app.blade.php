@@ -84,20 +84,21 @@
                     
             </nav>
 
-            <div class="navbar-end wishflix-shell__user">
+           <div class="navbar-end wishflix-shell__user">
+                @guest
+                    <span class="wishflix-shell__user-label">Invité</span>
+                    <a class="btn btn-primary btn-sm" href="{{ route('login') }}">Se connecter</a>
+                @endguest
 
-                <span class="wishflix-shell__user-label">
-                    Invité
-                </span>
-
-                <a
-                    class="btn btn-primary btn-sm"
-                    href="{{ route('login') }}"
-                >
-                    Se connecter
-                </a>
-
+                @auth
+                    <span class="wishflix-shell__user-label">{{ Auth::user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-ghost btn-sm">Déconnexion</button>
+                    </form>
+                @endauth
             </div>
+
         </header>
 
         <main class="wishflix-main" id="contenu-principal">

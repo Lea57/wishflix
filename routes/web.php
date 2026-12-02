@@ -16,9 +16,6 @@ Route::get('/game/{id}', [GameController::class, 'show'])
 Route::view('/wishlist', 'wishlist')
     ->name('wishlist');
 
-Route::view('/login', 'login')
-    ->name('login');
-
 Route::resource('games', GameController::class)
     ->except(['index', 'show']);
 
@@ -28,6 +25,7 @@ Route::resource('categories', CategoryController::class)
 Route::resource('platforms', PlatformController::class)
     ->except(['show']);
 
+require __DIR__.'/auth.php';
 
 
 

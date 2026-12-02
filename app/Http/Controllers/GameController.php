@@ -14,9 +14,12 @@ class GameController extends Controller
    public function index(Request $request)
     {
         $games = Game::all();
-         $featured = Game::with('category', 'platforms')
+         /*$featured = Game::with('category', 'platforms')
             ->where('featured', true)
-            ->first();
+            ->first();*/
+            $featured = Game::with('category', 'platforms')
+            ->where('featured', true)
+            ->first() ?? Game::with('category', 'platforms')->first();
 
         $topRated = Game::with('category', 'platforms')
             ->orderByDesc('rating')

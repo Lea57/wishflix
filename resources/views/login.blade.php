@@ -21,16 +21,23 @@
                 Connectez-vous pour protéger votre wishlist.
             </p>
 
-            <form class="wish-login__form" novalidate>
+            <form method="POST" action="{{ route('login') }}" class="wish-login__form" novalidate>
 
                 <label class="form-control" for="email">
                     <span class="label-text">Email</span>
 
                     <input
                         id="email"
+                        name="email"
                         type="email"
                         class="input input-bordered"
+                        value="{{ old('email') }}" required autofocus
                     >
+                    <p class="text-error">
+                        @error('email')
+                            {{ $message }}
+                        @enderror
+                    </p>
                 </label>
 
                 <label class="form-control" for="password">
@@ -38,10 +45,17 @@
 
                     <input
                         id="password"
+                        name="password"
                         type="password"
-                        class="input input-bordered"
+                        class="input input-bordered" required
                     >
                 </label>
+
+                <label class="label">
+                    <input type="checkbox" class="checkbox" name="remember" value="1" />
+                        Se souvenir de moi
+                </label>
+
 
                 <button
                     class="btn btn-primary"
