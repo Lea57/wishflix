@@ -202,3 +202,4 @@ C2. _method fonctionne avec POST si le remplacement est activé. Avec GET, _meth
 
 C3. Laravel reconnaît Game $game grâce au type du paramètre.resolveRouteBinding() recherche le jeu.
 Si le jeu n'existe pas, Laravel renvoie une erreur 404.
+
