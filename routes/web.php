@@ -16,14 +16,19 @@ Route::get('/game/{id}', [GameController::class, 'show'])
 Route::view('/wishlist', 'wishlist')
     ->name('wishlist');
 
-Route::resource('games', GameController::class)
-    ->except(['index', 'show']);
 
-Route::resource('categories', CategoryController::class)
-    ->except(['show']);
+Route::middleware('auth','can:admin')->group(function () {
+    Route::resource('games', GameController::class)
+        ->except(['index', 'show']);
 
-Route::resource('platforms', PlatformController::class)
-    ->except(['show']);
+    Route::resource('categories', CategoryController::class)
+        ->except(['show']);
+
+    Route::resource('platforms', PlatformController::class)
+        ->except(['show']);
+});
+
+
 
 require __DIR__.'/auth.php';
 

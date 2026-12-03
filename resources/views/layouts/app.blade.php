@@ -61,12 +61,15 @@
                         3
                     </span>
                 </a>
-                <a
-                    class="wishflix-shell__link"
-                    href="{{ route('games.create') }}"
-                >
-                    Ajouter un jeu
-                </a>    
+                
+                @can('admin')
+                    <a 
+                        class="wishflix-shell__link"
+                        href="{{ route('games.create') }}"
+                    >
+                        Ajouter un jeu
+                    </a>
+                @endcan  
 
                 <a 
                     class="wishflix-shell__link"

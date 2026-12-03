@@ -13,7 +13,6 @@ class GameController extends Controller
 {
    public function index(Request $request)
     {
-        $games = Game::all();
          /*$featured = Game::with('category', 'platforms')
             ->where('featured', true)
             ->first();*/

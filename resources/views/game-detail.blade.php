@@ -60,9 +60,14 @@
               <a class="btn btn-outline" href="{{ route('wishlist') }}"
                 >Voir ma wishlist</a>
 
-              <a class ="btn btn-sm" href="{{ route('games.edit', $game->id) }}">Modifier</a>
+              @can('admin')
+              <a class ="btn btn-sm" href="{{ route('games.edit', $game->id) }}">
+                Modifier
+              
+              </a>
 
                <form
+               
                 action="{{ route('games.destroy', $game->id) }}"
                 method="POST"
             >
@@ -72,7 +77,10 @@
                 <button type="submit" class="btn btn-sm btn-error">
                     Supprimer
                 </button>
+                
             </form>
+            
+              @endcan
             </div>
           </div>
         </section>

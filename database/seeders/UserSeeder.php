@@ -18,5 +18,12 @@ class UserSeeder extends Seeder
             'email' => 'demo@wishflix.com',
             'password' => 'demo1234',
         ]);
-    }
+
+        User::factory()->create([
+            'name' => 'Admin démo',
+            'email' => 'admin@wishflix.com',
+            'password' => 'admin1234',
+            'is_admin' => true,
+        ]);
+    }   
 }
