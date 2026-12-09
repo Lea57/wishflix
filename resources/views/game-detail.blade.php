@@ -60,7 +60,7 @@
                 @if (Auth::user()->wishlist->contains($game))
                   <span class= "badge badge-success">Dans votre wishlist </span>
                 @else
-                  <form method="POST" action="{{ route('wishlist.store', $game) }}" >
+                  <form method="POST" action="{{ route('games.store', $game) }}" >
                     @csrf
                       <button type="submit" class="btn btn-secondary">Ajouter à la wishlist</button>
                     </form>

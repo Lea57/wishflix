@@ -7,6 +7,7 @@ use App\Http\Controllers\PlatformController;
 use App\Http\Controllers\WishlistController;
 
 
+
 Route::get('/', [GameController::class, 'index'])
     ->name('home');
 
@@ -15,9 +16,9 @@ Route::get('/game/{id}', [GameController::class, 'show'])
     //->where('id', '[0-9]+')
     ->name('games.show');
 
-Route::view('/wishlist', 'wishlist')
+/*Route::view('/wishlist', 'wishlist')
     ->name('wishlist');
-
+*/
 
 Route::middleware('auth','can:admin')->group(function () {
     Route::resource('games', GameController::class)
@@ -31,10 +32,9 @@ Route::middleware('auth','can:admin')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist/{game}', [WishlistController::class, 'store'])->name('wishlist.store');
-
+    Route::delete('/wishlist/{game}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 });
-
-
 
 require __DIR__.'/auth.php';

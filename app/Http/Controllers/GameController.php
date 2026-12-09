@@ -8,6 +8,7 @@ use \App\Models\Platform;
 use Illuminate\Support\Arr;
 use App\Http\Requests\StoreGameRequest;
 use App\Http\Requests\UpdateGameRequest;
+use Illuminate\Support\Facades\Auth;
 
 class GameController extends Controller
 {
@@ -29,13 +30,15 @@ class GameController extends Controller
             ->when($request->query('category'), fn ($query, $id) =>
                 $query->where('category_id', $id))
             ->get();
-        
+
+        $wishlistIds = Auth::check() ? Auth::user()->wishlist()->pluck('games.id')->all() : [];
         
         return view('home', [
             'games' => $games,
             'featured' => $featured,
             'topRated' => $topRated,
-            'categories' => Category::withCount('games')->get()
+            'categories' => Category::withCount('games')->get(),
+            'wishlistIds' => $wishlistIds,
         ]);
     }
 

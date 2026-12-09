@@ -38,4 +38,8 @@ class User extends Authenticatable
         return $this->belongsToMany(Game::class); 
     } 
     
+    public function games() : BelongsToMany
+    {
+        return $this->belongsToMany(Game::class); 
+    }
 }

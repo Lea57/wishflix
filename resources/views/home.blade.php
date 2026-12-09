@@ -9,6 +9,9 @@
 @section('content')
 
 @if ($featured)
+
+
+
     <section class="hero wishflix-hero" aria-labelledby="hero-title">
         <figure class="wishflix-hero__backdrop">
             <img
@@ -183,6 +186,11 @@
 
     </header>
 
+    @if (session('success'))
+    <div class="alert alert-success" role="alert">
+        {{ session('success') }}
+    </div>
+@endif
     <div class="wish-section__stats">
         <div
             class="stats shadow wish-home__stats"
@@ -205,7 +213,7 @@
 
             <div class="stat">
                 <div class="stat-title">Ma wishlist</div>
-                <div class="stat-value text-accent">3</div>
+                <div class="stat-value text-accent">{{ count($wishlistIds) }}</div>
             </div>
 
         
@@ -274,10 +282,17 @@
                             >
                                 Détails
                             </a>
-
-                            <button class="btn btn-sm btn-outline">
-                                Wishlist
-                            </button> 
+                    
+                             @auth
+                                @if (in_array($game->id, $wishlistIds))
+                                <span class="badge badge-sm badge-success">Dans ma wishlist</span>
+                                @else
+                                <form action="{{ route('wishlist.store', $game) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-outline">Wishlist</button>
+                                </form>
+                                @endif
+                            @endauth
                         </div>
                     </div>
                 </article>

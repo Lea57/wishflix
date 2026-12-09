@@ -51,16 +51,18 @@
                     Accueil
                 </a>
 
-                <a
-                    class="wishflix-shell__link"
-                    href="{{ route('wishlist') }}"
-                >
-                    Wishlist
+                @auth
+                    <a
+                        class="wishflix-shell__link"
+                        href="{{ route('wishlist') }}"
+                    >
+                        Wishlist
 
-                    <span class="badge badge-secondary badge-sm">
-                        3
-                    </span>
-                </a>
+                        <span class="badge badge-secondary badge-sm">
+                            {{ Auth::user()->wishlist->count() }}
+                        </span>
+                    </a>
+                @endauth
                 
                 @can('admin')
                     <a 
