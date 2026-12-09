@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-             $table->boolean('is_admin')->default(false);
+        Schema::create('game_user', function (Blueprint $table) {
+            $table->foreignId('game_id')->constrained();
+            $table->foreignId('user_id')->constrained();
+            $table->primary(['game_id', 'user_id']);
+            
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('is_admin');
-        });
+        Schema::dropIfExists('game_user');
     }
 };

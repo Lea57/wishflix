@@ -56,9 +56,16 @@
             </ul>
 
             <div class="wish-detail__actions">
-              <button class="btn btn-secondary">Ajouter a la wishlist</button>
-              <a class="btn btn-outline" href="{{ route('wishlist') }}"
-                >Voir ma wishlist</a>
+              @auth
+                @if (Auth::user()->wishlist->contains($game))
+                  <span class= "badge badge-success">Dans votre wishlist </span>
+                @else
+                  <form method="POST" action="{{ route('wishlist.store', $game) }}" >
+                    @csrf
+                      <button type="submit" class="btn btn-secondary">Ajouter à la wishlist</button>
+                    </form>
+                @endif
+              @endauth
 
               @can('admin')
               <a class ="btn btn-sm" href="{{ route('games.edit', $game->id) }}">

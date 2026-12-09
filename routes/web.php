@@ -4,6 +4,8 @@ use App\Http\Controllers\GameController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PlatformController;
+use App\Http\Controllers\WishlistController;
+
 
 Route::get('/', [GameController::class, 'index'])
     ->name('home');
@@ -26,6 +28,11 @@ Route::middleware('auth','can:admin')->group(function () {
 
     Route::resource('platforms', PlatformController::class)
         ->except(['show']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/wishlist/{game}', [WishlistController::class, 'store'])->name('wishlist.store');
+
 });
 
 
