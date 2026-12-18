@@ -156,33 +156,62 @@
                 Filtres, navigation et cards dynamiques
             </p>
         </div>
-    <div class="wish-section__actions">
-            <div class="wish-home__filters">
-                <form method="GET" action="{{ url('/') }}">
-                    <label class="form-control wish-home__search" for="game-search">
+   
+<div class="wish-section__actions">
+    <div class="wish-home__filters">
+        <form method="GET" action="{{ url('/') }}" class="flex flex-wrap items-end gap-3">
 
-                        <input type="search" name="search" value="{{ request('search') }}" placeholder="Rechercher…"> </label>
-                        <label class="form-control" for="game-category">
-                            <select name="category">
-                                <option value="">Toutes les catégories</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </label>
-                    </select>
-                    <button type="submit" class="btn btn-primary">
-                        Filtrer
-                    </button>
-                    <button class="btn btn-secondary">
-                        Disponibles uniquement
-                    </button>
+            <!-- Barre de recherche -->
+            <label class="form-control flex-1">
+                <div class="label">
+                    <span class="label-text">Rechercher un jeu</span>
+                </div>
+                <input
+                    type="search"
+                    name="search"
+                    value="{{ request('search') }}"
+                    placeholder="Rechercher..."
+                    class="input input-bordered w-full"
+                />
+            </label>
 
-            </form>
-            </div>
+            <!-- Filtre par catégorie -->
+            <label class="form-control">
+                <div class="label">
+                    <span class="label-text">Catégorie</span>
+                </div>
+                <select name="category" class="select select-bordered w-full">
+                    <option value="">Toutes les catégories</option>
+                    @foreach ($categories as $category)
+                        <option
+                            value="{{ $category->id }}"
+                            @selected(request('category') == $category->id)
+                        >
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </label>
+
+            <!-- Bouton filtrer -->
+            <button type="submit" class="btn btn-primary">
+                Filtrer
+            </button>
+
+            <!-- Disponibles uniquement -->
+            <button
+                type="submit"
+                name="available"
+                value="1"
+                class="btn btn-secondary"
+            >
+                Disponibles uniquement
+            </button>
+
+        </form>
     </div>
+</div>
+
 
     </header>
 
